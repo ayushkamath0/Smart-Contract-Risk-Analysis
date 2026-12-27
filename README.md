@@ -1,83 +1,27 @@
-# Google Colab Projects
+# Exploring smart-contract risk indicators
 
-This repository contains Google Colab notebooks exported from:
-- [Notebook 1](https://colab.research.google.com/drive/1bxSkz7hR-FhNV6yOEKSUTQrKDQU6FABu?authuser=1)
-- [Notebook 2](https://colab.research.google.com/drive/1hRT4G6ySHG5-Y8rni7XKWxClmPZCvYGE?usp=sharing)
+These Python notebooks examine flag frequency and co-occurrence. A flagged row is a screening signal, not a confirmed exploit.
 
-## How to Export and Publish
+## Two scopes of work
 
-### Step 1: Download Notebooks from Colab
+During my Web3 security externship I contributed to a shared Google document in which the cohort compiled approximately **10,000 smart-contract vulnerability records**. I used Python for exploratory analysis across roughly 30 risk categories.
 
-For each notebook:
-1. Open the notebook in Google Colab
-2. Go to **File** → **Download** → **Download .ipynb**
-3. Save the downloaded `.ipynb` file to this repository folder
+The public notebooks identify a Webacy workbook as their input. The saved output shows **635 rows and 36 columns**, with **32 indicators** in the pairwise analysis. The relationship between this workbook and the collective document is undocumented. The cohort total describes the group's work. No private cohort document is included.
 
-### Step 2: Rename Files (Optional)
+## Findings from the saved outputs
 
-Rename the downloaded files to meaningful names, for example:
-- `notebook1.ipynb` or `project1.ipynb`
-- `notebook2.ipynb` or `project2.ipynb`
+| Question | Method | Result |
+| --- | --- | --- |
+| Which flags occur frequently? | Count true values by column | 45 honeypot flags, 29 airdrop scam flags and 55 self-destruct flags among 635 rows |
+| Which flags are associated? | Cross-tabulate each pair and compute the square root of uncorrected chi-square divided by the table total | Honeypot and modifiable anti-whale flags had an association magnitude of about 0.343 |
+| How do three indicators group? | Encode external dependencies, airdrop scam and exploitation as binary features and cluster the rows | The saved cut at distance 5 yielded groups of 278, 162 and 195 rows |
 
-### Step 3: Create GitHub Repository
+The association statistic discards sign. It cannot establish direction or causation. The clustering notebook pairs Jaccard distances with Ward linkage, which assumes Euclidean geometry. The groups are exploratory. Check stability with average linkage for Jaccard distances before interpreting them.
 
-1. Go to [GitHub](https://github.com) and sign in
-2. Click the **+** icon in the top right → **New repository**
-3. Name your repository (e.g., `colab-projects`)
-4. **Don't** initialize with README, .gitignore, or license (we already have these)
-5. Click **Create repository**
+## Reproducibility
 
-### Step 4: Push to GitHub
+1. Inspect [frequency and associations](frequency.ipynb) and [cluster exploration](ClusterAnalysis%20%281%29.ipynb) for the column names and saved results.
+2. In Jupyter or Colab, install `pandas numpy matplotlib seaborn scipy openpyxl`. Use only an authorized workbook. Skip the download cells and point the Excel reads at your local copy.
+3. Check boolean encoding, missing values, row count and column names. Run the cells in order, then compare true counts, the 32 by 32 association matrix and cluster sizes.
 
-**Option A: Using Git Bash (recommended)**
-
-Open Git Bash and run:
-
-```bash
-# Navigate to this directory
-cd ~/colab-to-github
-# Or if you're in Windows: cd /c/Users/Ayush/colab-to-github
-
-# Initialize git repository (if not already done)
-git init
-
-# Add the notebook files
-git add *.ipynb
-git add README.md .gitignore
-
-# Commit the changes
-git commit -m "Add Google Colab notebooks"
-
-# Add your GitHub repository as remote (replace YOUR_USERNAME and YOUR_REPO_NAME)
-git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
-
-# Push to GitHub
-git branch -M main
-git push -u origin main
-```
-
-**Option B: Using PowerShell**
-
-Open PowerShell in the project directory and run:
-```powershell
-cd C:\Users\Ayush\colab-to-github
-.\publish_to_github.ps1
-```
-
-Then manually add the remote and push:
-```powershell
-git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
-git branch -M main
-git push -u origin main
-```
-
-## Alternative: Direct Export from Colab
-
-You can also use Colab's built-in GitHub integration:
-1. In Colab, go to **File** → **Save a copy in GitHub**
-2. Select your repository and commit the changes
-
-## Requirements
-
-If your notebooks have specific dependencies, create a `requirements.txt` file listing them.
-
+The repository does not bundle the original workbook or pin the environment. An independent rerun requires compatible library versions and access to the same input. No assumption about the prevalence of vulnerabilities across all contracts follows from this sample.
